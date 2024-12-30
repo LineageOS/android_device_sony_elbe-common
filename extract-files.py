@@ -49,6 +49,13 @@ blob_fixups: blob_fixups_user_type = {
         .patch_file('blob-patches/init.kernel.post_boot.patch'),
     ('vendor/bin/poweropt-service', 'vendor/lib64/libdpps.so','vendor/lib64/libsnapdragoncolor-manager.so'): blob_fixup()
         .replace_needed('libtinyxml2.so', 'libtinyxml2-v36.so'),
+    (
+        'vendor/etc/audio/sku_parrot/resourcemanager_parrot_idp_sku1.xml',
+        'vendor/etc/audio/sku_parrot/resourcemanager_parrot_idp.xml',
+        'vendor/etc/audio/sku_parrot/resourcemanager_parrot_qrd_sku1.xml',
+        'vendor/etc/audio/sku_parrot/resourcemanager_parrot_qrd.xml',
+    ): blob_fixup()
+        .regex_replace('<speaker_protection_enabled>1</speaker_protection_enabled>', '<speaker_protection_enabled>0</speaker_protection_enabled>'),
     'vendor/etc/init/fingerprint-rbs.rc': blob_fixup()
         .regex_replace(r'\s+disabled\n', ''),
     'vendor/etc/init/qms.rc': blob_fixup()
