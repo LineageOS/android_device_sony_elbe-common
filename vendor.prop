@@ -238,6 +238,9 @@ vendor.gralloc.enable_logs=0
 # Incremental FS
 ro.incremental.enable=yes
 
+# Location
+persist.vendor.sys.location.xtra.native_download=false
+
 # Media
 debug.c2.use_dmabufheaps=1
 debug.stagefright.c2inputsurface=-1
