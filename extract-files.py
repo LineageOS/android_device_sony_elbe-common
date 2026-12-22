@@ -47,7 +47,7 @@ blob_fixups: blob_fixups_user_type = {
         .replace_needed('android.media.audio.common.types-V4-cpp.so', 'android.media.audio.common.types-V5-cpp.so'),
     'vendor/bin/init.kernel.post_boot.sh': blob_fixup()
         .patch_file('blob-patches/init.kernel.post_boot.patch'),
-    ('vendor/bin/poweropt-service', 'vendor/lib64/hw/libaudioeffecthal.qti.so', 'vendor/lib64/libdpps.so','vendor/lib64/libsnapdragoncolor-manager.so'): blob_fixup()
+    ('vendor/bin/poweropt-service', 'vendor/lib64/libdpps.so','vendor/lib64/libsnapdragoncolor-manager.so'): blob_fixup()
         .replace_needed('libtinyxml2.so', 'libtinyxml2-v36.so'),
     'vendor/etc/init/fingerprint-rbs.rc': blob_fixup()
         .regex_replace(r'\s+disabled\n', ''),
@@ -66,6 +66,8 @@ blob_fixups: blob_fixups_user_type = {
         .regex_replace('<USB>1</USB>', '<USB>3</USB>'),
     'vendor/lib64/camera/components/com.arcsoft.node.dual_smooth_transition.so': blob_fixup()
         .add_needed('liblog.so'),
+    'vendor/lib64/hw/android.hardware.bluetooth.audio_sw.so': blob_fixup()
+        .replace_needed('libaudioserviceexampleimpl.so', 'libaudioserviceexampleimpl_vendor.so'),
     ('vendor/lib64/hw/com.qti.chi.override.so', 'vendor/lib64/camera/components/com.qti.node.dewarp.so', 'vendor/lib64/vendor.qti.hardware.camera.postproc@1.0-service-impl.so'): blob_fixup()
         .replace_needed('android.hardware.camera.common-V2-ndk.so', 'android.hardware.camera.common-V1-ndk.so')
         .replace_needed('android.hardware.graphics.allocator-V1-ndk.so', 'android.hardware.graphics.allocator-V2-ndk.so'),
@@ -76,7 +78,7 @@ blob_fixups: blob_fixups_user_type = {
         .clear_symbol_version('rpcmem_alloc')
         .clear_symbol_version('rpcmem_free')
         .clear_symbol_version('rpcmem_to_fd'),
-    'vendor/lib64/libaudioserviceexampleimpl.so': blob_fixup()
+    'vendor/lib64/libaudioserviceexampleimpl_vendor.so': blob_fixup()
         .add_needed('libaudioutils_shim.so')
         .add_needed('libbluetooth_audio_session_aidl_shim.so')
         .binary_regex_replace(
