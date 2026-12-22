@@ -16,6 +16,24 @@
       "message": "Is using the sm8750 display config intentional or was it carried over by mistake?",
       "revId": "0a063e4308ed88a2320472656a239751a9e59e3d",
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b42d7de_8410f07d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 10067
+      },
+      "writtenOn": "2026-12-22T15:08:49Z",
+      "side": 1,
+      "message": "mistake, but they should be the same... will fix in sec.",
+      "parentUuid": "331448f9_bdbe7232",
+      "revId": "0a063e4308ed88a2320472656a239751a9e59e3d",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     }
   ],
   "submitRequirementResults": [
